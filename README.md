@@ -72,4 +72,21 @@ docker run -p 3000:3000 --env-file frontend/.env.local skinouva-frontend
 - `skinouva-backend` → `api.skinouva.shop`
 - `skinouva-db` → PostgreSQL service (internal URL in backend env only)
 
+### Frontend service (required settings)
+
+Use **GitHub source** on branch `main`, then either:
+
+**Option A (recommended — repo root context)**  
+- Build method: **Dockerfile**  
+- Dockerfile path: `/Dockerfile` (root file — copies `frontend/`)  
+- Then **Rebuild** with cache disabled  
+
+**Option B**  
+- Dockerfile path: `/frontend/Dockerfile`  
+- Build context / base directory: `frontend`  
+
+After deploy, verify:  
+`https://skinouva.shop/api/health` → should show `aboutFounder: true`  
+`https://skinouva.shop/about-founder.png` → should be **200**, not 404  
+
 See `docs/12-deployment-env-docker.md` for full deployment guide.

@@ -14,11 +14,31 @@ Create services:
 - `skinouva-backend`
 - `skinouva-db` already exists
 
+### Frontend EasyPanel build (fix deploy stuck on old code)
+
+If live stays old after Git push, the service is usually rebuilding from the wrong path or restarting a cached image.
+
+Set **skinouva-frontend** to:
+
+1. Source: GitHub repo `mohakiller2003-max/skinouva`
+2. Branch: `main`
+3. Build: **Dockerfile** (not restart-only)
+4. Dockerfile file: `/Dockerfile` (repo root — builds `frontend/`)
+5. Click **Rebuild** and disable build cache if the option exists
+
+Smoke checks after deploy:
+
+- `GET /api/health` includes `"aboutFounder": true`
+- `/about-founder.png` returns 200
+- `/products/pack-azelaic-v2.png` returns 200
+
+Alternative: Dockerfile `/frontend/Dockerfile` with build context `frontend`.
+
 ## Frontend Docker
 
 Frontend should include:
 
-- `Dockerfile`
+- Root `Dockerfile` (EasyPanel monorepo) + `frontend/Dockerfile` (subdir context)
 - `.dockerignore`
 - `.env.example`
 - Production build command
