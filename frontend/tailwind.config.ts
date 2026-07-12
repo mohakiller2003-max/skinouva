@@ -1,5 +1,20 @@
 import type { Config } from 'tailwindcss';
 
+/**
+ * Live store palette remap (same token names → new brand colors)
+ *
+ * Primary Background   #FFFFFF  (White 85%)
+ * Secondary Background #FAF8F4  (Warm Ivory 10%)
+ * Cards                #FFFFFF
+ * Headings             #222222
+ * Body Text            #555555
+ * Borders              #E8E3DC
+ * Primary Button       #1F4D45  (Emerald 4%)
+ * Button Hover         #163B35
+ * Button Text          #FFFFFF
+ * Accent               #C8A96A  (Gold 1%)
+ * Success / Trust      #6B8E7A
+ */
 const config: Config = {
   content: [
     './src/**/*.{js,ts,jsx,tsx,mdx}',
@@ -8,16 +23,31 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        pearl: '#F8F3EC',
-        ivory: '#FFFDF8',
-        sand: '#E7D6C4',
-        taupe: '#B79F8A',
-        mocha: '#3C302A',
-        rose: '#C89A8C',
-        sage: '#9DAF9B',
-        gold: '#B8945E',
+        pearl: '#FAF8F4', // Secondary / Warm Ivory
+        ivory: '#FFFFFF', // Primary background + card / button text
+        sand: '#E8E3DC', // Borders
+        taupe: '#555555', // Body text
+        mocha: '#1F4D45', // Primary button / brand emerald
+        ink: '#222222', // Headings
+        rose: '#1F4D45', // Brand accents
+        sage: '#6B8E7A',
+        gold: '#C8A96A', // Accent gold
         error: '#B94A48',
-        success: '#4E7D5A',
+        success: '#6B8E7A', // Success / Trust
+        emerald: {
+          DEFAULT: '#1F4D45',
+          deep: '#163B35', // Button hover
+        },
+        blush: {
+          light: '#F5F3EE',
+          muted: '#EAE6DF',
+          accent: '#1F4D45',
+        },
+        mint: {
+          light: '#F0F5F3',
+          muted: '#E2EBE8',
+          accent: '#1F4D45',
+        },
       },
       fontFamily: {
         arabic: ['var(--font-arabic)', 'Tajawal', 'IBM Plex Sans Arabic', 'sans-serif'],
@@ -32,35 +62,20 @@ const config: Config = {
         pill: '999px',
       },
       boxShadow: {
-        soft: '0 2px 16px 0 rgba(60,48,42,0.07)',
-        card: '0 4px 24px 0 rgba(60,48,42,0.08)',
+        soft: '0 2px 16px 0 rgba(34,34,34,0.05)',
+        card: '0 8px 28px 0 rgba(34,34,34,0.07)',
+        glow: '0 20px 60px -12px rgba(31,77,69,0.12)',
       },
       animation: {
         'fade-in': 'fadeIn 0.2s ease-out',
         'slide-up': 'slideUp 0.22s ease-out',
-        'slide-in-right': 'slideInRight 0.22s ease-out',
-        'slide-in-left': 'slideInLeft 0.22s ease-out',
-        blob: 'blob 7s infinite',
         shimmer: 'shimmer 2.5s infinite',
-        'bounce-slow': 'bounce-slow 3s infinite ease-in-out',
       },
       keyframes: {
         fadeIn: { from: { opacity: '0' }, to: { opacity: '1' } },
         slideUp: { from: { opacity: '0', transform: 'translateY(16px)' }, to: { opacity: '1', transform: 'translateY(0)' } },
-        slideInRight: { from: { opacity: '0', transform: 'translateX(32px)' }, to: { opacity: '1', transform: 'translateX(0)' } },
-        slideInLeft: { from: { opacity: '0', transform: 'translateX(-32px)' }, to: { opacity: '1', transform: 'translateX(0)' } },
-        blob: {
-          '0%': { transform: 'translate(0px, 0px) scale(1)' },
-          '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
-          '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
-          '100%': { transform: 'translate(0px, 0px) scale(1)' },
-        },
         shimmer: {
           '100%': { transform: 'translateX(100%)' },
-        },
-        'bounce-slow': {
-          '0%, 100%': { transform: 'translateY(0)' },
-          '50%': { transform: 'translateY(-15px)' },
         },
       },
     },

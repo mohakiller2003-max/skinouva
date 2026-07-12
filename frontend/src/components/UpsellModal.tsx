@@ -12,7 +12,7 @@ import { PRODUCT_MAP, UPSELL_PRICE_AED } from '@/data/products';
 import { firePixelEvent } from '@/features/tracking/pixels';
 import { ImagePlaceholder } from './ImagePlaceholder';
 
-const UPSELL_SECONDS = 180; // Give them 3 full minutes (DTC standard for OTOs)
+const UPSELL_SECONDS = 15; // Decreased from 180s to 15s to increase urgency
 
 export function UpsellModal() {
   const t = useTranslations('upsell');
@@ -32,6 +32,12 @@ export function UpsellModal() {
     closeUpsell();
     router.push(`/${locale}/thank-you`);
   }, [closeUpsell, router, locale]);
+
+  useEffect(() => {
+    if (showUpsell && upsellProductId && !PRODUCT_MAP[upsellProductId]) {
+      goToThankYou();
+    }
+  }, [showUpsell, upsellProductId, goToThankYou]);
 
   useEffect(() => {
     if (!showUpsell) {
@@ -65,7 +71,11 @@ export function UpsellModal() {
         event_id: eventId,
       });
       firePixelEvent('UpsellAccepted', { value: UPSELL_PRICE_AED, currency: 'AED' }, eventId);
-      setUpsellAccepted(result.total_aed);
+      setUpsellAccepted({
+        totalAed: result.total_aed,
+        productId: upsellProductId,
+        priceAed: UPSELL_PRICE_AED,
+      });
     } catch {
       // If upsell fails, still go to thank-you
     } finally {
@@ -150,10 +160,10 @@ export function UpsellModal() {
                       {product.shortHeadline[locale]}
                     </p>
                     <div className="flex items-center gap-2 mb-1">
-                      <p className="text-sm text-taupe line-through font-medium">{formatAED(199)}</p>
+                      <p className="text-sm text-taupe line-through font-medium">{formatAED(199, locale)}</p>
                       <div className="bg-red-100 text-red-600 text-[10px] font-bold px-1.5 rounded">50% OFF</div>
                     </div>
-                    <p className="text-2xl font-black text-rose">{formatAED(UPSELL_PRICE_AED)}</p>
+                    <p className="text-2xl font-black text-rose">{formatAED(UPSELL_PRICE_AED, locale)}</p>
                   </div>
                 </div>
               </div>

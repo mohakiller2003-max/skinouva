@@ -2,18 +2,17 @@
 
 import { useState, useEffect } from 'react';
 import { useLocale } from 'next-intl';
-import { AnimatePresence, motion } from 'framer-motion';
 
 const messages = {
   ar: [
-    '✨ نتيجة من أول علبة أو استرداد أموالك 100%',
-    '🚚 الدفع عند الاستلام متاح لجميع مدن الإمارات',
-    '⚡ شحن VIP مبرد لضمان الفعالية القصوى',
+    'تركيز واضح على العبوة — الدفع عند الاستلام',
+    'شحن VIP مبرد لكل الإمارات 24–48س',
+    'ضمان 30 يوم — استرداد كامل بدون أسئلة',
   ],
   en: [
-    '✨ Results from the first box or 100% money back',
-    '🚚 Cash on Delivery available across the UAE',
-    '⚡ VIP Climate-Controlled Shipping for maximum potency',
+    'Clear dose on the label — cash on delivery',
+    'VIP cooled shipping across UAE · 24–48h',
+    '30-day guarantee — full refund, no questions',
   ],
 };
 
@@ -24,24 +23,15 @@ export function AnnouncementBar() {
   useEffect(() => {
     const timer = setInterval(() => {
       setIndex((current) => (current + 1) % messages[locale].length);
-    }, 4000);
+    }, 4500);
     return () => clearInterval(timer);
   }, [locale]);
 
   return (
-    <div className="bg-mocha text-ivory py-2 px-4 text-center overflow-hidden relative z-[60]">
-      <AnimatePresence mode="wait">
-        <motion.p
-          key={index}
-          initial={{ y: 20, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          exit={{ y: -20, opacity: 0 }}
-          transition={{ duration: 0.3 }}
-          className="text-[11px] md:text-sm font-bold tracking-wide"
-        >
-          {messages[locale][index]}
-        </motion.p>
-      </AnimatePresence>
+    <div className="bg-[#134E3A] text-white py-2.5 px-4 text-center relative z-40">
+      <p className="text-[11px] md:text-xs font-semibold tracking-wide transition-opacity duration-300">
+        {messages[locale][index]}
+      </p>
     </div>
   );
 }

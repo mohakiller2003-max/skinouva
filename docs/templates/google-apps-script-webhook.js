@@ -1,16 +1,22 @@
 /**
  * Skinouva Google Sheets order webhook.
  *
- * Setup:
- * 1. Create a Google Sheet with a tab named "Orders".
- * 2. Add the columns from orders-sheet-template.csv as the first row.
- * 3. Open Extensions > Apps Script.
- * 4. Paste this file.
- * 5. Set Script Property SKINOUVA_WEBHOOK_SECRET.
- * 6. Deploy as Web App with access allowed to the backend caller.
+ * SETUP
+ * 1. Create a Google Sheet with tab "Sheet1" (or change SHEET_NAME below).
+ * 2. Row 1 headers (exact order):
+ *    date | orderid | country | name | phone | product | sku | quantity | total price | currency | Status
+ * 3. Extensions → Apps Script → paste this file.
+ * 4. Project Settings → Script properties → add:
+ *      SKINOUVA_WEBHOOK_SECRET = your-long-random-secret
+ * 5. Deploy → New deployment → Web app
+ *      - Execute as: Me
+ *      - Who has access: Anyone
+ * 6. Copy the Web app URL into backend env:
+ *      SHEETS_WEBHOOK_URL=https://script.google.com/macros/s/XXXX/exec
+ *      SHEETS_WEBHOOK_SECRET=same-secret-as-step-4
  */
 
-const SHEET_NAME = 'Orders';
+const SHEET_NAME = 'Sheet1';
 const SECRET_PROPERTY = 'SKINOUVA_WEBHOOK_SECRET';
 
 function doPost(e) {
@@ -24,51 +30,35 @@ function doPost(e) {
     }
 
     const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SHEET_NAME);
-
     if (!sheet) {
       return json_({ ok: false, error: 'SHEET_NOT_FOUND' }, 500);
     }
 
     const row = [
-      payload.created_at || new Date().toISOString(),
-      payload.order_number || '',
+      payload.date || '',
       payload.order_id || '',
-      payload.status || 'new',
-      payload.locale || '',
-      payload.customer_name || '',
-      payload.phone_raw || '',
-      payload.phone_e164 || '',
-      payload.items_summary || '',
-      payload.subtotal_aed || 0,
-      payload.upsell_total_aed || 0,
-      payload.total_aed || 0,
+      payload.country || 'UAE',
+      payload.name || '',
+      payload.phone || '',
+      payload.product || '',
+      payload.sku || '',
+      payload.quantity || '',
+      payload.total_price != null ? payload.total_price : '',
       payload.currency || 'AED',
-      payload.payment_method || 'COD',
-      payload.utm_source || '',
-      payload.utm_medium || '',
-      payload.utm_campaign || '',
-      payload.utm_content || '',
-      payload.utm_term || '',
-      payload.fbclid || '',
-      payload.ttclid || '',
-      payload.sc_click_id || '',
-      payload.landing_page || '',
-      payload.referrer || '',
-      payload.purchase_event_id || '',
-      payload.notes || ''
+      payload.status != null ? payload.status : '',
     ];
 
     sheet.appendRow(row);
 
     return json_({
       ok: true,
-      order_number: payload.order_number || ''
+      order_id: payload.order_id || '',
     }, 200);
   } catch (error) {
     return json_({
       ok: false,
       error: 'WEBHOOK_ERROR',
-      message: String(error && error.message ? error.message : error)
+      message: String(error && error.message ? error.message : error),
     }, 500);
   }
 }
